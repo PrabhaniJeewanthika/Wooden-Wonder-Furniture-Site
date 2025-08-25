@@ -3,44 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Wooden Wonder Furniture</title>
-
-  <!-- Fonts/Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
-
-  <!-- Main CSS -->
+  <title>Sign Up | Wooden Wonder Furniture</title>
   <link rel="stylesheet" href="home.css"/>
+  <link rel="stylesheet" href="signup.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
 </head>
 <body>
 
-  <!-- Header (Responsive) -->
+  <!-- Header (same as index) -->
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="./index.html" aria-label="Wooden Wonder Home">
         <img src="logo.png" alt="Wooden Wonder Logo">
         <span class="brand-text">Wooden Wonder</span>
       </a>
-
-      <!-- Mobile toggle -->
       <button class="header-toggle" aria-expanded="false" aria-controls="header-panel">
         <i class="fas fa-ellipsis-h" aria-hidden="true"></i>
         <span class="sr-only">Toggle contact & social</span>
       </button>
-
-      <!-- Right block (desktop) / Collapsible (mobile) -->
       <div id="header-panel" class="header-panel">
         <div class="contact-info">
           <a href="tel:+94123456789"><i class="fas fa-phone-alt"></i> 0123456789</a>
           <a href="mailto:ruka@gmail.com"><i class="fas fa-envelope"></i> ruka@gmail.com</a>
         </div>
         <div class="social-media">
-          <a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook">
-            <i class="fab fa-facebook-f"></i>
-          </a>
-          <a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
-            <i class="fab fa-instagram"></i>
-          </a>
-          <!-- Google+ removed (discontinued) -->
+          <a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
         </div>
       </div>
     </div>
@@ -49,24 +37,23 @@
   <!-- Navbar -->
   <nav class="navbar">
     <ul>
-      <li><a href="#">Home</a></li>
+      <li><a href="./index.html">Home</a></li>
       <li><a href="#">Bed Room</a></li>
       <li><a href="#">Living Room</a></li>
       <li><a href="#">Dining Room</a></li>
       <li><a href="#">Office</a></li>
-      <li><a href="#">Contact Us</a></li>
+      <li><a href="./contact.html">Contact Us</a></li>
     </ul>
     <div class="search-bar">
       <input type="text" placeholder="Search...">
       <button type="submit"><i class="fas fa-search"></i></button>
     </div>
   </nav>
-
   <!-- Sign Up Section -->
   <div class="sign-up-section">
     <div class="user-actions">
-      <a href="#" class="sign-up">Sign Up</a> |
-      <a href="#" class="sign-in">Sign In</a>
+      <a href="signup.html" class="sign-up">Sign Up</a> |
+      <a href="signin.html" class="sign-in">Sign In</a>
     </div>
     <div class="icons">
       <a href="#"><i class="fas fa-heart"></i></a>
@@ -74,80 +61,60 @@
     </div>
   </div>
 
-  <!-- Main -->
-  <main>
-    <!-- Video Section -->
-    <section class="video-section">
-      <video src="Video4.mp4" autoplay muted loop playsinline class="background-video"></video>
-      <div class="video-overlay">
-        <div class="welcome-text">
-          <h1>WELCOME TO <span>WOODEN WONDER</span></h1>
-          <p>Crafting Comfort, Carving Dreams</p>
+  <!-- Sign Up Form -->
+  <main class="auth-main">
+    <section class="auth-card">
+      <h1>Create your account</h1>
+      <p class="auth-sub">Join Wooden Wonder to save favorites and track orders.</p>
+
+      <form action="signup.php" method="post" class="auth-form" novalidate>
+        <div class="form-row">
+          <label for="name">Full Name</label>
+          <input id="name" name="name" type="text" placeholder="Enter your full name" required>
         </div>
-      </div>
-    </section>
 
-    <!-- Product Sections -->
-    <section class="product-section">
-      <div class="product-image">
-        <img src="product1.jpg" alt="Bed Room Furniture">
-      </div>
-      <div class="product-details">
-        <h2>Bed Room Furniture</h2>
-        <p class="ali">Discover timeless elegance and exceptional craftsmanship with our range of wooden bedroom furniture...</p>
-        <a href="#" class="btn">View Details</a>
-      </div>
-    </section>
+        <div class="form-row">
+          <label for="email">Email Address</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required>
+        </div>
 
-    <section class="product-section2">
-      <div class="product-details2">
-        <h2>Living Room Furniture</h2>
-        <p class="ali2">Transform your living space into a haven of comfort and style with our exquisite range of living room furniture...</p>
-        <a href="#" class="btn">View Details</a>
-      </div>
-      <div class="product-image2">
-        <img src="l1.jpg" alt="Living Room Furniture">
-      </div>
-    </section>
+        <div class="form-row">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" placeholder="Minimum 8 characters" required minlength="8">
+        </div>
 
-    <section class="product-section">
-      <div class="product-image">
-        <img src="d1.jpg" alt="Dining Room Furniture">
-      </div>
-      <div class="product-details">
-        <h2>Dining Room Furniture</h2>
-        <p class="ali">Elevate your dining room with our exquisite selection of dining furniture, designed to combine functionality with timeless elegance...</p>
-        <a href="#" class="btn">View Details</a>
-      </div>
-    </section>
+        <div class="form-row">
+          <label for="confirm">Confirm Password</label>
+          <input id="confirm" name="confirm" type="password" placeholder="Re-enter your password" required minlength="8">
+        </div>
 
-    <section class="product-section2">
-      <div class="product-details2">
-        <h2>Office Furniture</h2>
-        <p class="ali2">Transform your office into a haven of productivity and style with our premium selection of office furniture...</p>
-        <a href="#" class="btn">View Details</a>
-      </div>
-      <div class="product-image2">
-        <img src="o1.jpg" alt="Office Furniture">
-      </div>
+        <div class="form-row-inline">
+          <label class="checkbox">
+            <input type="checkbox" name="terms" required>
+            <span>I agree to the Terms & Privacy Policy</span>
+          </label>
+        </div>
+
+        <button class="btn-primary" type="submit">Create Account</button>
+
+        <p class="auth-alt">
+          Already have an account?
+          <a href="./signin.html">Sign In</a>
+        </p>
+      </form>
     </section>
   </main>
+  
 
-  <!-- Footer -->
+  <!-- Footer (same as index) -->
   <footer class="footer">
     <div class="column">
       <h4>Address:</h4>
-      <p>WONDER WOODEN</p>
-      <p>D Perera Rajapaksa Mawatha</p>
-      <p>Dehiwala</p>
-      <p>Colombo 7</p>
-      <p>Sri Lanka</p>
+      <p>WONDER WOODEN</p><p>D Perera Rajapaksa Mawatha</p><p>Dehiwala</p><p>Colombo 7</p><p>Sri Lanka</p>
     </div>
     <div class="column">
       <h4>Contact:</h4>
-      <p>Tele: +94 1234456</p>
-      <p>Tele: +94 1246585</p>
-      <p>Email: ruka@gmail.com</p>
+      <p>Tele: +94 1234456</p><p>Tele: +94 1246585</p><p>Email: ruka@gmail.com</p>
     </div>
     <div class="column">
       <h4>Related Links:</h4>
@@ -179,14 +146,8 @@
     </div>
     <div class="column">
       <h4>Location:</h4>
-      <!-- Working Google Maps embed using address query -->
       <div class="map-container">
-        <iframe
-          src="https://www.google.com/maps?q=D%20Perera%20Rajapaksa%20Mawatha%2C%20Dehiwala%2C%20Sri%20Lanka&output=embed"
-          loading="lazy"
-          allowfullscreen
-          referrerpolicy="no-referrer-when-downgrade">
-        </iframe>
+        <iframe src="https://www.google.com/maps?q=D%20Perera%20Rajapaksa%20Mawatha%2C%20Dehiwala%2C%20Sri%20Lanka&output=embed" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
     </div>
     <div class="footer-disclaimer">
@@ -194,7 +155,6 @@
     </div>
   </footer>
 
-  <!-- Small script for mobile header toggle -->
   <script>
     const toggleBtn = document.querySelector('.header-toggle');
     const panel = document.getElementById('header-panel');
