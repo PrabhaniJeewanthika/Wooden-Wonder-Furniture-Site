@@ -129,6 +129,27 @@ button { cursor: pointer; }
 .rooms span { position: absolute; z-index: 1; left: 20px; bottom: 16px; font: 700 1.625rem/1.1 var(--display); font-stretch: 85%; }
 .rooms a:hover span { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
 
+/* Home: AI set picker */
+.ai-set { padding: clamp(56px, 9vw, 120px) var(--edge); background: var(--leaf-dark); color: #fff; }
+.ai-ask { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px clamp(32px, 6vw, 96px); }
+.ai-set textarea { color: var(--bark); }
+.ai-examples { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.ai-examples button { min-height: 44px; padding: 8px 14px; border: 1px solid #7f9c90; border-radius: 6px; background: none; text-align: left; }
+.ai-examples button:hover { border-color: #fff; }
+.ai-set .button { background: #fff; border-color: #fff; color: var(--bark); }
+.ai-set .button:hover { background: var(--mist); }
+.ai-set .button:disabled { opacity: .6; cursor: progress; }
+.ai-set .button-quiet { background: none; color: #fff; }
+.ai-set .button-quiet:hover { background: rgb(255 255 255 / .16); }
+.ai-status { margin-top: 16px; }
+.ai-status:empty { display: none; }
+.ai-note { margin-top: 16px; color: #c3d3ca; font-size: .9375rem; }
+.ai-result { margin-top: 56px; }
+.ai-reason { margin-bottom: 24px; font-size: 1.1875rem; font-weight: 600; }
+.ai-set .piece p { color: #c3d3ca; }
+.ai-set .save { color: var(--bark); }
+.ai-result .actions { margin-top: 32px; }
+
 /* Home: will it fit */
 .fit { display: grid; grid-template-columns: 1fr 1fr; gap: 40px clamp(32px, 6vw, 96px); align-items: center; padding: clamp(56px, 8vw, 104px) var(--edge); background: var(--mist); }
 .fit-text > p { margin: 20px 0 28px; max-width: 48ch; }
@@ -237,7 +258,7 @@ dialog::backdrop { background: rgb(21 30 24 / .6); }
 }
 @media (max-width: 800px) {
   .spot-name { display: none; } /* no hover on phones, and the names run past the screen edge */
-  .explorer, .fit, .room-intro, .contact, .auth { grid-template-columns: minmax(0, 1fr); }
+  .explorer, .ai-ask, .fit, .room-intro, .contact, .auth { grid-template-columns: minmax(0, 1fr); }
   .rooms ul { grid-template-columns: 1fr 1fr; grid-template-rows: 280px 200px; }
   .rooms li:nth-child(1), .rooms li:nth-child(2) { grid-row: auto; grid-column: auto; }
   .rooms li:nth-child(1) { grid-column: 1 / -1; }
@@ -253,6 +274,7 @@ dialog::backdrop { background: rgb(21 30 24 / .6); }
 }
 @media (max-width: 480px) {
   .site-header { gap: 8px; }
+  .header-tools { gap: 0; }
   .brand { font-size: 1.1875rem; gap: 8px; }
   .hero-text { padding-bottom: 96px; }
   .video-toggle { bottom: 28px; right: auto; left: var(--edge); }

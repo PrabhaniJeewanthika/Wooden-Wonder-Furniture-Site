@@ -20,6 +20,7 @@
   <script src="home.js" defer></script>
   <script src="explorer.js" defer></script>
   <script src="fit.js" defer></script>
+  <script src="ai-set.js" defer></script>
 </head>
 <body>
 
@@ -79,6 +80,34 @@
         <li><a href="livingroom.html"><img src="l1.jpg" alt="" loading="lazy"><span>Living room</span></a></li>
         <li><a href="office.html"><img src="o1.jpg" alt="" loading="lazy"><span>Office</span></a></li>
       </ul>
+    </section>
+
+    <section class="ai-set" id="ai-set" aria-labelledby="ai-title">
+      <div class="ai-ask">
+        <h2 id="ai-title">Let AI pick a set for your room</h2>
+        <form id="ai-form">
+          <div class="field">
+            <label for="ai-room">Describe your room and what you do there (in English)</label>
+            <textarea id="ai-room" rows="3" maxlength="300" required></textarea>
+          </div>
+          <div class="ai-examples" role="group" aria-label="Examples to try">
+            <button type="button">A small bedroom where I read at night</button>
+            <button type="button">A grand dining room with dark, old furniture</button>
+            <button type="button">A bright corner to work from home</button>
+          </div>
+          <button class="button" type="submit">Pick a set</button>
+          <p class="ai-status" role="status"></p>
+          <p class="ai-note">The AI runs on your own device, so your words stay with you. The first time, it loads about 30 MB.</p>
+        </form>
+      </div>
+      <div class="ai-result" hidden>
+        <p class="ai-reason"></p>
+        <ul class="piece-grid"></ul>
+        <div class="actions">
+          <button type="button" class="button ai-save">Save all three</button>
+          <a class="button button-quiet ai-ask-link" href="contact.html">Ask about this set</a>
+        </div>
+      </div>
     </section>
 
     <section class="fit" id="fit" aria-labelledby="fit-title">
