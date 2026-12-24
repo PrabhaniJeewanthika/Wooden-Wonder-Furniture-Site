@@ -17,6 +17,7 @@
   <script src="search.js" defer></script>
   <script src="site.js" defer></script>
   <script src="home.js" defer></script>
+  <script src="explorer.js" defer></script>
 </head>
 <body>
 
@@ -46,10 +47,25 @@
         <h1>Crafting comfort, carving dreams</h1>
         <p>Wooden furniture for the rooms you sleep, eat, work and rest in.</p>
         <div class="actions">
-          <a class="button" href="#rooms">Look around the rooms</a>
+          <a class="button" href="#explore">Look around the rooms</a>
         </div>
       </div>
       <button type="button" class="icon-button video-toggle" aria-label="Pause background video"><i class="fas fa-pause" aria-hidden="true"></i></button>
+    </section>
+
+    <section class="explorer" id="explore" aria-labelledby="explore-title">
+      <div class="explorer-text">
+        <h2 id="explore-title">Look around a room</h2>
+        <p>Pick a room, then press a marker in the photo to see that piece up close.</p>
+        <div class="room-choice" role="group" aria-label="Room">
+          <button type="button" data-room="livingroom" aria-pressed="true">Living room</button>
+          <button type="button" data-room="diningroom" aria-pressed="false">Dining room</button>
+          <button type="button" data-room="bedroom" aria-pressed="false">Bed room</button>
+          <button type="button" data-room="office" aria-pressed="false">Office</button>
+        </div>
+        <a class="explorer-link" href="livingroom.html">See all living room pieces</a>
+      </div>
+      <div class="scene" data-scene="livingroom"></div>
     </section>
 
     <section class="rooms" id="rooms" aria-labelledby="rooms-title">
