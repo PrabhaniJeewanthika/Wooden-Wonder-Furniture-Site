@@ -18,6 +18,7 @@
   <script src="site.js" defer></script>
   <script src="home.js" defer></script>
   <script src="explorer.js" defer></script>
+  <script src="fit.js" defer></script>
 </head>
 <body>
 
@@ -48,6 +49,7 @@
         <p>Wooden furniture for the rooms you sleep, eat, work and rest in.</p>
         <div class="actions">
           <a class="button" href="#explore">Look around the rooms</a>
+          <a class="button button-quiet" href="#fit">Check what fits</a>
         </div>
       </div>
       <button type="button" class="icon-button video-toggle" aria-label="Pause background video"><i class="fas fa-pause" aria-hidden="true"></i></button>
@@ -76,6 +78,44 @@
         <li><a href="livingroom.html"><img src="l1.jpg" alt="" loading="lazy"><span>Living room</span></a></li>
         <li><a href="office.html"><img src="o1.jpg" alt="" loading="lazy"><span>Office</span></a></li>
       </ul>
+    </section>
+
+    <section class="fit" id="fit" aria-labelledby="fit-title">
+      <div class="fit-text">
+        <h2 id="fit-title">Will it fit?</h2>
+        <p>Measure your room and enter the sizes in centimetres. The plan shows the piece against the back wall, to scale.</p>
+        <form id="fit-form" class="fit-fields">
+          <div class="field">
+            <label for="roomWidth">Room width (cm)</label>
+            <input id="roomWidth" name="roomWidth" type="number" inputmode="numeric" min="1" value="350">
+          </div>
+          <div class="field">
+            <label for="roomLength">Room length (cm)</label>
+            <input id="roomLength" name="roomLength" type="number" inputmode="numeric" min="1" value="400">
+          </div>
+          <div class="field wide">
+            <label for="preset">Start from a typical size</label>
+            <select id="preset" name="preset">
+              <option value="180x90">Dining table for six</option>
+              <option value="140x190">Double bed</option>
+              <option value="160x45">Sideboard</option>
+              <option value="120x60">Desk</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="pieceWidth">Piece width (cm)</label>
+            <input id="pieceWidth" name="pieceWidth" type="number" inputmode="numeric" min="1" value="180">
+          </div>
+          <div class="field">
+            <label for="pieceDepth">Piece depth (cm)</label>
+            <input id="pieceDepth" name="pieceDepth" type="number" inputmode="numeric" min="1" value="90">
+          </div>
+        </form>
+      </div>
+      <figure>
+        <svg id="fit-plan" aria-hidden="true"></svg>
+        <figcaption id="fit-result" role="status"></figcaption>
+      </figure>
     </section>
   </main>
 
