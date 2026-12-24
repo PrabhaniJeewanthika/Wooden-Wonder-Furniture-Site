@@ -21,7 +21,12 @@ class User {
 
         $hash = password_hash($password, PASSWORD_DEFAULT);
         $stmt = $pdo->prepare("INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)");
-        return $stmt->execute([$name, $email, $hash]);
+        try {
+            return $stmt->execute([$name, $email, $hash]);
+        } catch (PDOException $e) {
+            if ($e->getCode() === '23000') return false; // same email signed up at the same moment
+            throw $e;
+        }
     }
 
     public static function verify(string $email, string $password): ?array {
