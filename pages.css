@@ -1,0 +1,181 @@
+/* Room pages and Contact Us. Loaded after home.css. */
+.navbar a[aria-current="page"] {
+  color: #D7BA89;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+
+main a:focus-visible,
+main button:focus-visible {
+  outline: 2px solid #341a0e;
+  outline-offset: 3px;
+}
+
+main h1 {
+  margin: 0 0 16px;
+  font-family: 'Times New Roman', serif;
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  line-height: 1.1;
+  color: #341a0e;
+  text-wrap: balance;
+}
+
+/* ----- Room pages ----- */
+.room-intro {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 20px 56px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 48px;
+}
+.room-intro p {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: #4a3529;
+}
+.room-intro img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.pieces {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px 72px;
+}
+.pieces h2 {
+  margin: 0 0 24px;
+  font-size: 1.5rem;
+  color: #341a0e;
+}
+.piece-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 40px 24px;
+}
+/* Each photo is a crop of a room photo: --zoom sets its size, --x and --y the crop's top left corner. */
+.piece-photo {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #e9e1d8;
+}
+.piece-photo img {
+  display: block;
+  width: var(--zoom, 100%);
+  height: auto;
+  transform: translate(var(--x, 0), var(--y, 0));
+}
+.piece h3 {
+  margin: 16px 0 8px;
+  font-size: 1.125rem;
+  color: #341a0e;
+}
+.piece p {
+  margin: 0 0 8px;
+  line-height: 1.5;
+  color: #4a3529;
+}
+.piece a {
+  display: inline-block;
+  padding: 10px 0;
+  color: #341a0e;
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+.piece a:hover { color: #7a4a22; }
+
+/* ----- Contact Us ----- */
+.contact {
+  width: auto;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 20px 72px;
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 64px;
+}
+.contact-form-side > p {
+  margin: 0 0 32px;
+  max-width: 52ch;
+  line-height: 1.6;
+  color: #4a3529;
+}
+.field { margin-bottom: 20px; }
+.field label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 700;
+  color: #341a0e;
+}
+.field input,
+.field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #8c7566;
+  border-radius: 5px;
+  background: #fff;
+  color: #341a0e;
+  font: inherit;
+}
+.field textarea { resize: vertical; }
+.field input:focus,
+.field textarea:focus {
+  outline: 2px solid #341a0e;
+  outline-offset: 1px;
+}
+.field [aria-invalid="true"] { border-color: #a32316; }
+.field-error {
+  margin: 6px 0 0;
+  color: #a32316;
+}
+.field-error:empty { display: none; }
+.contact-form button {
+  padding: 14px 24px;
+  border: 0;
+  border-radius: 5px;
+  background: #341a0e;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.contact-form button:hover { background: #5a3018; }
+.form-status { line-height: 1.5; color: #341a0e; }
+
+.contact-details h2 {
+  margin: 12px 0 16px;
+  font-size: 1.5rem;
+  color: #341a0e;
+}
+.contact-details address {
+  font-style: normal;
+  line-height: 1.6;
+  color: #4a3529;
+}
+.contact-details ul {
+  list-style: none;
+  margin: 12px 0 24px;
+  padding: 0;
+}
+.contact-details li a {
+  display: inline-block;
+  padding: 10px 0;
+  color: #341a0e;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 768px) {
+  .room-intro,
+  .contact { grid-template-columns: 1fr; }
+  .room-intro { gap: 24px; padding: 16px 20px 40px; }
+  .contact { gap: 40px; padding: 16px 20px 48px; }
+}
