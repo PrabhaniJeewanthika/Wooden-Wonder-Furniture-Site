@@ -22,9 +22,7 @@ function openPiece(piece) {
   if (!quickView.open) quickView.showModal();
 }
 
-// <ul data-pieces="bedroom">
-document.querySelectorAll('[data-pieces]').forEach(list => {
-  list.innerHTML = PIECES.filter(piece => piece.room === list.dataset.pieces).map(piece => `
+const pieceCard = piece => `
     <li class="piece">
       <button type="button" class="piece-open" data-piece="${piece.id}">
         ${pieceImage(piece)}
@@ -32,7 +30,11 @@ document.querySelectorAll('[data-pieces]').forEach(list => {
       </button>
       ${saveButton(piece)}
       <p>${piece.text}</p>
-    </li>`).join('');
+    </li>`;
+
+// <ul data-pieces="bedroom">
+document.querySelectorAll('[data-pieces]').forEach(list => {
+  list.innerHTML = PIECES.filter(piece => piece.room === list.dataset.pieces).map(pieceCard).join('');
 });
 
 // <div data-scene="livingroom">
