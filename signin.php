@@ -1,44 +1,26 @@
 <?php
 // signin.php
-session_start();
+require_once __DIR__ . '/backend/session.php';
 require_once __DIR__ . '/backend/User.php';
-require_once __DIR__ . '/backend/config.php';
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    header('Location: ' . BASE_URL . '/signin.html');
-    exit;
-}
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') redirect('signin.html');
 
 $email    = trim($_POST['email'] ?? '');
 $password = $_POST['password'] ?? '';
+$old      = ['email' => $email];
 
 $errors = [];
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = 'Enter a full email address, such as name@example.com.';
+if ($password === '') $errors[] = 'Enter your password.';
+if ($errors) back_with_errors('signin.html', $errors, $old);
 
-if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = 'Valid email is required.';
-if ($password === '') $errors[] = 'Password is required.';
-
-if (!empty($errors)) {
-    $_SESSION['flash_errors'] = $errors;
-    $_SESSION['flash_old'] = ['email' => $email];
-    header('Location: ' . BASE_URL . '/signin.html');
-    exit;
+try {
+    $user = User::verify($email, $password);
+} catch (PDOException $e) {
+    error_log($e->getMessage());
+    back_with_errors('signin.html', [DATABASE_ERROR], $old);
 }
+if (!$user) back_with_errors('signin.html', ['That email and password do not match an account. Check both and try again.'], $old);
 
-$user = User::verify($email, $password);
-if (!$user) {
-    $_SESSION['flash_errors'] = ['Invalid email or password.'];
-    $_SESSION['flash_old'] = ['email' => $email];
-    header('Location: ' . BASE_URL . '/signin.html');
-    exit;
-}
-
-// success -> create session
-$_SESSION['user'] = [
-    'id'    => $user['id'],
-    'name'  => $user['name'],
-    'email' => $user['email'],
-];
-
-$_SESSION['flash_success'] = 'Signed in successfully. Welcome back!';
-header('Location: ' . BASE_URL . '/index.html');
-exit;
+sign_in((int) $user['id'], $user['name'], $user['email']);
+redirect('index.html');

@@ -1,49 +1,33 @@
 <?php
 // signup.php
-session_start();
+require_once __DIR__ . '/backend/session.php';
 require_once __DIR__ . '/backend/User.php';
-require_once __DIR__ . '/backend/config.php';
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    // Direct access fallback
-    header('Location: ' . BASE_URL . '/signup.html');
-    exit;
-}
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') redirect('signup.html');
 
 $name     = trim($_POST['name'] ?? '');
 $email    = trim($_POST['email'] ?? '');
 $password = $_POST['password'] ?? '';
 $confirm  = $_POST['confirm'] ?? '';
-$terms    = isset($_POST['terms']);
+$old      = ['name' => $name, 'email' => $email];
 
 $errors = [];
+if ($name === '')                $errors[] = 'Enter your name.';
+if (mb_strlen($name) > 100)      $errors[] = 'Use a name of 100 characters or fewer.';
+if (!filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($email) > 190) $errors[] = 'Enter a full email address, such as name@example.com.';
+if (strlen($password) < 8)       $errors[] = 'Use a password of at least 8 characters.';
+if ($password !== $confirm)      $errors[] = 'The two passwords are different. Type them again.';
+if (!isset($_POST['terms']))     $errors[] = 'Agree to the Terms & Privacy Policy to create an account.';
+if ($errors) back_with_errors('signup.html', $errors, $old);
 
-// Basic validation
-if ($name === '')                 $errors[] = 'Name is required.';
-if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = 'Valid email is required.';
-if (strlen($password) < 8)        $errors[] = 'Password must be at least 8 characters.';
-if ($password !== $confirm)       $errors[] = 'Passwords do not match.';
-if (!$terms)                      $errors[] = 'You must agree to the Terms & Privacy Policy.';
-
-if (!empty($errors)) {
-    $_SESSION['flash_errors'] = $errors;
-    $_SESSION['flash_old'] = ['name' => $name, 'email' => $email];
-    header('Location: ' . BASE_URL . '/signup.html');
-    exit;
+try {
+    $created = User::create($name, $email, $password);
+    $id = (int) Database::conn()->lastInsertId();
+} catch (PDOException $e) {
+    error_log($e->getMessage());
+    back_with_errors('signup.html', [DATABASE_ERROR], $old);
 }
+if (!$created) back_with_errors('signup.html', ['This email already has an account. Sign in instead.'], $old);
 
-// Create user
-$ok = User::create($name, $email, $password);
-if (!$ok) {
-    $_SESSION['flash_errors'] = ['This email is already registered.'];
-    $_SESSION['flash_old'] = ['name' => $name, 'email' => $email];
-    header('Location: ' . BASE_URL . '/signup.html');
-    exit;
-}
-
-// Auto login after signup (optional)
-$_SESSION['user'] = ['id' => Database::conn()->lastInsertId(), 'name' => $name, 'email' => $email];
-
-$_SESSION['flash_success'] = 'Account created successfully. Welcome!';
-header('Location: ' . BASE_URL . '/index.html');
-exit;
+sign_in($id, $name, $email);
+redirect('index.html');
