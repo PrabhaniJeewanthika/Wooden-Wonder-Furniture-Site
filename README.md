@@ -5,6 +5,7 @@ Website for a wooden furniture shop: HTML, CSS and JavaScript, with PHP and Post
 ## Where to change things
 
 - `pieces.js`: furniture names, descriptions and photos
+- `images/`: sample furniture photos, credited in `images/CREDITS.md`
 - `style.css`: fonts, colours and layout (colours are at the top)
 - `contact.js`: the email address that messages go to
 - `backend/config.local.php`: your PostgreSQL password (copy it from `config.local.example.php`; git ignores it)
