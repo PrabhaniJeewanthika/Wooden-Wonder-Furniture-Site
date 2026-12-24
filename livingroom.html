@@ -1,165 +1,86 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Living Room Furniture | Wooden Wonder Furniture</title>
-  <link rel="stylesheet" href="home.css"/>
-  <link rel="stylesheet" href="pages.css"/>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Living room furniture | Wooden Wonder</title>
+  <meta name="description" content="Storage, seating and side tables that keep the room comfortable and easy to live in.">
+  <link rel="icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600..700&family=Figtree:wght@400;600&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="pieces.js" defer></script>
+  <script src="saved.js" defer></script>
+  <script src="catalogue.js" defer></script>
+  <script src="search.js" defer></script>
+  <script src="site.js" defer></script>
 </head>
 <body>
 
-  <!-- Header (same as index) -->
   <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="./index.html" aria-label="Wooden Wonder Home">
-        <img src="logo.png" alt="Wooden Wonder Logo">
-        <span class="brand-text">Wooden Wonder</span>
-      </a>
-      <button class="header-toggle" aria-expanded="false" aria-controls="header-panel">
-        <i class="fas fa-ellipsis-h" aria-hidden="true"></i>
-        <span class="sr-only">Toggle contact & social</span>
-      </button>
-      <div id="header-panel" class="header-panel">
-        <div class="contact-info">
-          <a href="tel:+94123456789"><i class="fas fa-phone-alt"></i> 0123456789</a>
-          <a href="mailto:ruka@gmail.com"><i class="fas fa-envelope"></i> ruka@gmail.com</a>
-        </div>
-        <div class="social-media">
-          <a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-          <a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-        </div>
-      </div>
+    <a class="brand" href="index.html"><span class="brand-mark"></span>Wooden Wonder</a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="bedroom.html">Bed room</a>
+      <a href="livingroom.html" aria-current="page">Living room</a>
+      <a href="diningroom.html">Dining room</a>
+      <a href="office.html">Office</a>
+      <a href="contact.html">Contact us</a>
+      <a class="nav-account" href="signin.html">Sign in</a>
+    </nav>
+    <div class="header-tools">
+      <button type="button" class="icon-button" data-open-search aria-label="Search"><i class="fas fa-search" aria-hidden="true"></i></button>
+      <button type="button" class="icon-button" data-open-saved aria-label="Saved pieces"><i class="far fa-heart" aria-hidden="true"></i><span class="saved-count" hidden></span></button>
+      <a class="sign-in" href="signin.html">Sign in</a>
+      <button type="button" class="icon-button menu-button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><i class="fas fa-bars" aria-hidden="true"></i></button>
     </div>
   </header>
 
-  <!-- Navbar -->
-  <nav class="navbar">
-    <ul>
-      <li><a href="./index.html">Home</a></li>
-      <li><a href="./bedroom.html">Bed Room</a></li>
-      <li><a href="./livingroom.html" aria-current="page">Living Room</a></li>
-      <li><a href="./diningroom.html">Dining Room</a></li>
-      <li><a href="./office.html">Office</a></li>
-      <li><a href="./contact.html">Contact Us</a></li>
-    </ul>
-    <div class="search-bar">
-      <input type="text" placeholder="Search...">
-      <button type="submit"><i class="fas fa-search"></i></button>
-    </div>
-  </nav>
-  <!-- Sign Up Section -->
-  <div class="sign-up-section">
-    <div class="user-actions">
-      <a href="signup.html" class="sign-up">Sign Up</a> |
-      <a href="signin.html" class="sign-in">Sign In</a>
-    </div>
-    <div class="icons">
-      <a href="#"><i class="fas fa-heart"></i></a>
-      <a href="#"><i class="fas fa-shopping-cart"></i></a>
-    </div>
-  </div>
-
-  <!-- Living Room -->
   <main>
     <section class="room-intro">
-      <div class="room-intro-text">
-        <h1>Living Room Furniture</h1>
+      <div>
+        <h1>Living room furniture</h1>
         <p>Storage, seating and side tables that keep the room comfortable and easy to live in.</p>
+        <p class="hint">Press a marker in the photo to see that piece.</p>
       </div>
-      <img src="l1.jpg" alt="Living room with a wooden chest, a green stool and plants">
+      <div class="scene" data-scene="livingroom"></div>
     </section>
 
     <section class="pieces" aria-labelledby="pieces-title">
       <h2 id="pieces-title">Pieces for this room</h2>
-      <ul class="piece-grid">
-        <li class="piece">
-          <div class="piece-photo">
-            <img src="l1.jpg" alt="Wooden chest with four drawers and angled legs" width="612" height="408" loading="lazy" style="--zoom:284.65%; --x:-2.29%; --y:-56.86%">
-          </div>
-          <h3>Four-Drawer Chest</h3>
-          <p>A compact chest on angled legs, with round turned handles on every drawer.</p>
-          <a href="./contact.html?item=Four-Drawer%20Chest">Ask about this piece</a>
-        </li>
-        <li class="piece">
-          <div class="piece-photo">
-            <img src="l1.jpg" alt="Round green cushioned stool with wooden legs" width="612" height="408" loading="lazy" style="--zoom:322.11%; --x:-33.17%; --y:-61.27%">
-          </div>
-          <h3>Cushioned Stool</h3>
-          <p>A round padded seat on a slim wooden frame. Use it as a footrest or a spare seat.</p>
-          <a href="./contact.html?item=Cushioned%20Stool">Ask about this piece</a>
-        </li>
-        <li class="piece">
-          <div class="piece-photo">
-            <img src="l1.jpg" alt="Wooden block side table holding a potted plant" width="612" height="408" loading="lazy" style="--zoom:291.43%; --x:-65.36%; --y:-60.54%">
-          </div>
-          <h3>Block Side Table</h3>
-          <p>A solid-looking cube with the grain on show, the right height for a plant or a lamp.</p>
-          <a href="./contact.html?item=Block%20Side%20Table">Ask about this piece</a>
-        </li>
-      </ul>
+      <ul class="piece-grid" data-pieces="livingroom"></ul>
+      <noscript>Turn on JavaScript to see the pieces, or call us on +94 1234456.</noscript>
     </section>
   </main>
 
-  <!-- Footer (same as index) -->
-  <footer class="footer">
-    <div class="column">
-      <h4>Address:</h4>
-      <p>WONDER WOODEN</p><p>D Perera Rajapaksa Mawatha</p><p>Dehiwala</p><p>Colombo 7</p><p>Sri Lanka</p>
+  <footer class="site-footer">
+    <p class="footer-name">Wooden Wonder</p>
+    <div>
+      <h2>Visit</h2>
+      <address>D Perera Rajapaksa Mawatha<br>Dehiwala, Colombo 7<br>Sri Lanka</address>
     </div>
-    <div class="column">
-      <h4>Contact:</h4>
-      <p>Tele: +94 1234456</p><p>Tele: +94 1246585</p><p>Email: ruka@gmail.com</p>
-    </div>
-    <div class="column">
-      <h4>Related Links:</h4>
-      <ul class="related-links">
-        <li><a href="./index.html">HOME</a></li>
-        <li><a href="./bedroom.html">Bed Room</a></li>
-        <li><a href="./livingroom.html">Living Room</a></li>
-        <li><a href="./diningroom.html">Dining Room</a></li>
-        <li><a href="./office.html">Office</a></li>
-        <li><a href="./contact.html">Contact Us</a></li>
+    <div>
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="tel:+941234456">+94 1234456</a></li>
+        <li><a href="tel:+941246585">+94 1246585</a></li>
+        <li><a href="mailto:ruka@gmail.com">ruka@gmail.com</a></li>
+        <li><a href="https://www.facebook.com" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://www.instagram.com" target="_blank" rel="noopener">Instagram</a></li>
       </ul>
     </div>
-    <div class="column">
-      <h4>Follow Us:</h4>
-      <div class="social-icons">
-        <a href="https://web.facebook.com/" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a>
-        <a href="#" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i></a>
-        <a href="#" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
-        <a href="#" target="_blank" rel="noopener"><i class="fab fa-twitter"></i></a>
-      </div>
+    <div>
+      <h2>Rooms</h2>
+      <ul>
+        <li><a href="bedroom.html">Bed room</a></li>
+        <li><a href="livingroom.html">Living room</a></li>
+        <li><a href="diningroom.html">Dining room</a></li>
+        <li><a href="office.html">Office</a></li>
+      </ul>
     </div>
-    <div class="column">
-      <h4>Subscribe to Our Newsletter:</h4>
-      <form action="#" method="post">
-        <input type="text" name="name" placeholder="Your Name"><br>
-        <input type="email" name="email" placeholder="Your Email"><br>
-        <button type="submit">Submit</button>
-      </form>
-    </div>
-    <div class="column">
-      <h4>Location:</h4>
-      <div class="map-container">
-        <iframe src="https://www.google.com/maps?q=D%20Perera%20Rajapaksa%20Mawatha%2C%20Dehiwala%2C%20Sri%20Lanka&output=embed" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
-      </div>
-    </div>
-    <div class="footer-disclaimer">
-      <p>All Rights Reserved © <br> Designed & Powered By 17 Batch</p>
-    </div>
+    <small>All rights reserved. Designed and powered by 17 Batch.</small>
   </footer>
-
-  <script>
-    const toggleBtn = document.querySelector('.header-toggle');
-    const panel = document.getElementById('header-panel');
-    if (toggleBtn && panel) {
-      toggleBtn.addEventListener('click', () => {
-        const open = panel.classList.toggle('open');
-        toggleBtn.setAttribute('aria-expanded', String(open));
-      });
-    }
-  </script>
 </body>
 </html>
