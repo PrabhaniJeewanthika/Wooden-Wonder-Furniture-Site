@@ -15,6 +15,7 @@ Website for a wooden furniture shop: HTML, CSS and JavaScript, with PHP and MySQ
 - Saved pieces, kept in the visitor's browser
 - Furniture search
 - "Will it fit?" room planner
+- AI set picker: describe a room and it picks three pieces that go together. It runs in the browser with [Transformers.js](https://github.com/huggingface/transformers.js) and the all-MiniLM-L6-v2 model, so it needs no API key.
 
 ## Run it with XAMPP
 
