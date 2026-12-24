@@ -21,13 +21,12 @@ if (!isset($_POST['terms']))     $errors[] = 'Agree to the Terms & Privacy Polic
 if ($errors) back_with_errors('signup.html', $errors, $old);
 
 try {
-    $created = User::create($name, $email, $password);
-    $id = (int) Database::conn()->lastInsertId();
+    $id = User::create($name, $email, $password);
 } catch (PDOException $e) {
     error_log($e->getMessage());
     back_with_errors('signup.html', [DATABASE_ERROR], $old);
 }
-if (!$created) back_with_errors('signup.html', ['This email already has an account. Sign in instead.'], $old);
+if (!$id) back_with_errors('signup.html', ['This email already has an account. Sign in instead.'], $old);
 
 sign_in($id, $name, $email);
 redirect('index.html');
